@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>FinSpecialisT — Store</title>
+
+<style>
+:root{
+  --bg:#0f1724; --card:#0b1220; --muted:#9ca3af;
+  --accent:#2563eb; --green:#34d399; --white:#fff;
+}
+
+/* basic */
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+header{
+  display:flex;justify-content:space-between;
+  padding:12px 16px;background:#000;
+  position:sticky;top:0;z-index:50;
+}
+.cart-btn{cursor:pointer;font-size:22px}
+
+main{padding:18px;max-width:980px;margin:auto}
+
+.logo{
+  width:110px;height:110px;border-radius:50%;
+  display:block;margin:10px auto;border:3px solid var(--accent);
+  object-fit:cover;
+}
+h1,h2{text-align:center;margin:6px 0}
+
+/* home buttons */
+.home-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;max-width:520px;margin:15px auto;
+}
+.home-btn{
+  background:var(--card);padding:14px;border-radius:10px;
+  color:white;font-weight:600;border:1px solid #1b273d;
+  cursor:pointer;transition:transform .14s ease,opacity .14s ease;
+}
+.home-btn:active{transform:scale(.95);opacity:.8}
+
+.home-full{max-width:520px;margin:12px auto}
+
+/* product grid */
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:14px;padding:8px;
+}
+@media(min-width:800px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+
+.card{
+  background:var(--card);padding:10px;border-radius:12px;
+  text-align:center;transition:.15s ease;
+  border:1px solid #1b273d;
+}
+.card:hover{transform:translateY(-5px)}
+
+.card img{
+  width:100%;height:130px;border-radius:8px;
+  object-fit:cover;background:#1a1a1a;
+}
+
+.title{margin-top:6px;font-weight:600}
+.price{margin-top:6px;color:var(--green);font-weight:700}
+
+.controls{
+  display:flex;gap:8px;margin-top:8px;
+}
+.controls button{
+  flex:1;padding:8px;border-radius:8px;border:none;
+  background:var(--accent);color:white;
+  cursor:pointer;transition:transform .12s ease;
+}
+.controls button:active{transform:scale(.95)}
+
+/* sticker */
+.sticker .controls{display:none}
+.sticker .price{display:none}
+
+/* cart */
+.cart-panel{
+  background:#061222;padding:12px;border-radius:10px;
+}
+.cart-row{
+  display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #123;
+  padding:10px 0;
+}
+.cart-row:last-child{border-bottom:none}
+
+.btn-primary{
+  background:var(--accent);color:white;
+  border:none;padding:10px;border-radius:8px;
+  cursor:pointer;
+}
+.btn-ghost{
+  background:transparent;color:white;border:1px solid #334;
+  padding:8px;border-radius:8px;cursor:pointer;
+}
+footer{text-align:center;padding:20px;color:var(--muted)}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">FinSpecialisT</div>
+  <div class="cart-btn" onclick="openPage('cart')">🛒</div>
+</header>
+
+<main>
+
+<img src="img/logo.jpg" class="logo" alt="Logo" onerror="this.style.display='none'">
+<h1>FinSpecialisT • Ikan Hias & Perlengkapan</h1>
+
+<!-- HOME -->
+<section id="home" class="page">
+  <div class="home-grid">
+    <button class="home-btn" onclick="openPage('molly')">Molly Specialist</button>
+    <button class="home-btn" onclick="openPage('guppy')">Guppy Specialist</button>
+  </div>
+  <div class="home-grid">
+    <button class="home-btn" onclick="openPage('cupang')">Cupang Specialist</button>
+    <button class="home-btn" onclick="openPage('ikanlain')">Ikan Lain</button>
+  </div>
+  <div class="home-full"><button class="home-btn" onclick="openPage('perlengkapan')">Perlengkapan</button></div>
+  <div class="home-full"><button class="home-btn" onclick="openPage('stiker')">Sticker Collector</button></div>
+  <div class="home-full"><button class="home-btn" onclick="openPage('bantuan')">Bantuan</button></div>
+</section>
+
+<!-- CATEGORY -->
+<section id="molly" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Molly Specialist</h2>
+  <div id="mollyGrid" class="grid"></div>
+</section>
+
+<section id="guppy" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Guppy Specialist</h2>
+  <div id="guppyGrid" class="grid"></div>
+</section>
+
+<section id="cupang" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Cupang Specialist</h2>
+  <div id="cupangGrid" class="grid"></div>
+</section>
+
+<section id="ikanlain" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Ikan Lain</h2>
+  <div id="ikanLainGrid" class="grid"></div>
+</section>
+
+<section id="perlengkapan" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Perlengkapan</h2>
+  <div id="perlengkapanGrid" class="grid"></div>
+</section>
+
+<section id="stiker" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Sticker Collector</h2>
+  <div id="stikerGrid" class="grid"></div>
+</section>
+
+<section id="bantuan" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Bantuan / Informasi</h2>
+  <p class="muted">Hubungi WhatsApp: 0856-4674-6618</p>
+</section>
+
+<!-- CART -->
+<section id="cart" class="page" style="display:none">
+  <button class="btn-ghost" onclick="openPage('home')">← Kembali</button>
+  <h2>Keranjang</h2>
+  <div id="cartList" class="cart-panel"></div>
+
+  <div style="display:flex;gap:10px;margin-top:14px">
+    <button class="btn-primary" onclick="checkout()">Checkout WA</button>
+    <button class="btn-ghost" onclick="clearCart()">Kosongkan</button>
+  </div>
+</section>
+
+</main>
+
+<footer>Letakkan semua gambar di folder <b>img/</b></footer>
+
+
+<script>
+/* ============= DATA ============= */
+const MOLLY = Array.from({length:20}, (_,i)=>({
+  id:i+1, name:`Molly ${i+1}`, img:`img/molly${i+1}.jpg`,
+  remaja:1000, dewasa:20000
+}));
+const GUPPY = Array.from({length:20}, (_,i)=>({
+  id:i+1, name:`Guppy ${i+1}`, img:`img/guppy${i+1}.jpg`,
+  remaja:1000, dewasa:20000
+}));
+const CUPANG = Array.from({length:20}, (_,i)=>({
+  id:i+1, name:`Cupang ${i+1}`, img:`img/cupang${i+1}.jpg`,
+  remaja:1500, dewasa:20000
+}));
+
+const IKANLAIN = [
+  {id:1,name:'Ikan X',img:'img/ikan1.jpg',price:5000},
+  {id:2,name:'Ikan Y',img:'img/ikan2.jpg',price:8000},
+];
+
+const PERLENGKAPAN = Array.from({length:10}, (_,i)=>({
+  id:i+1,name:`Perlengkapan ${i+1}`,img:`img/alat${i+1}.jpg`,price:5000*(i+1)
+}));
+
+const STIKER = Array.from({length:20},(_,i)=>({
+  id:i+1, name:`Sticker Seri ${i+1}`, img:`img/stiker${i+1}.jpg`
+}));
+
+let CART = [];
+
+/* ============= HELPER ============= */
+const qs = id=>document.getElementById(id);
+const rupiah = n=>Number(n).toLocaleString("id-ID");
+
+/* ============= PAGE ============= */
+function openPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+  qs(id).style.display="block";
+
+  if(id==="molly") renderList("molly", MOLLY, "mollyGrid");
+  if(id==="guppy") renderList("guppy", GUPPY, "guppyGrid");
+  if(id==="cupang") renderList("cupang", CUPANG, "cupangGrid");
+  if(id==="ikanlain") renderList("ikanlain", IKANLAIN, "ikanLainGrid");
+  if(id==="perlengkapan") renderList("perlengkapan", PERLENGKAPAN, "perlengkapanGrid");
+  if(id==="stiker") renderList("stiker", STIKER, "stikerGrid");
+  if(id==="cart") renderCart();
+}
+
+/* ============= RENDER LIST ============= */
+function renderList(type, data, target){
+  const box = qs(target);
+  box.innerHTML = "";
+
+  data.forEach(item=>{
+    const c = document.createElement("div");
+    c.className="card" + (type==="stiker"?" sticker":"")
+
+    c.innerHTML = `
+      <img src="${item.img}" onerror="this.style.opacity='.3'">
+      <div class="title">${item.name}</div>
+    `;
+
+    if(type==="stiker"){
+      box.appendChild(c);
+      return;
+    }
+
+    if(type==="ikanlain" || type==="perlengkapan"){
+      c.innerHTML += `
+        <div class="price">Rp ${rupiah(item.price)}</div>
+        <button class="btn-primary" onclick="addToCart('${item.name}','-',${item.price})">Tambah</button>
+      `;
+    } else {
+      c.innerHTML += `
+        <div class="price">Remaja: Rp ${rupiah(item.remaja)}<br>Dewasa: Rp ${rupiah(item.dewasa)}</div>
+        <div class="controls">
+          <button onclick="addToCart('${item.name}','Remaja',${item.remaja})">Remaja</button>
+          <button onclick="addToCart('${item.name}','Dewasa',${item.dewasa})">Dewasa</button>
+        </div>
+      `;
+    }
+
+    box.appendChild(c);
+  });
+}
+
+/* ============= CART ============= */
+function addToCart(name,size,price){
+  CART.push({name,size,price});
+  alert("Ditambahkan ke keranjang");
+  renderCart();
+  openPage("cart");
+}
+
+function removeCart(i){
+  CART.splice(i,1);
+  renderCart();
+}
+
+function clearCart(){
+  CART=[];
+  renderCart();
+}
+
+function renderCart(){
+  const box = qs("cartList");
+  box.innerHTML = "";
+
+  if(CART.length===0){
+    box.innerHTML = `<div class="muted">Keranjang kosong.</div>`;
+    return;
+  }
+
+  let total = 0;
+
+  CART.forEach((it,i)=>{
+    total += it.price;
+    box.innerHTML += `
+      <div class="cart-row">
+        <div><b>${it.name}</b> ${it.size!=="-"?`(${it.size})`:""}</div>
+        <div>Rp ${rupiah(it.price)}
+          <button class="btn-ghost" onclick="removeCart(${i})">Hapus</button>
+        </div>
+      </div>
+    `;
+  });
+
+  box.innerHTML += `<div style="padding-top:10px"><b>Total: Rp ${rupiah(total)}</b></div>`;
+}
+
+/* ============= WHATSAPP CHECKOUT ============= */
+function checkout(){
+  if(CART.length===0){
+    alert("Keranjang kosong!"); return;
+  }
+
+  let msg = "Halo, saya ingin memesan:%0A";
+
+  CART.forEach(it=>{
+    msg += `- ${it.name} ${it.size!=="-"?`(${it.size})`:""} : Rp ${rupiah(it.price)}%0A`;
+  });
+
+  window.location.href = "https://wa.me/6285646746618?text=" + msg;
+}
+
+/* start */
+openPage("home");
+</script>
+
+</body>
+  </html>
+  
